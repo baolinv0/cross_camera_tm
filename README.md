@@ -1,151 +1,56 @@
-# Modular Neural Image Signal Processing
+# Cross-Camera TM Self-Evolution MVP
 
-#### **[Mahmoud Afifi](https://www.mafifi.info/), [Zhongling Wang](https://ece.uwaterloo.ca/~z2228wan/), [Ran Zhang](https://www.linkedin.com/in/ran-zhang-48b85021/), and [Michael S. Brown](http://www.cse.yorku.ca/~mbrown/)**
+An offline, no-paired-GT adaptation loop for diagnosing and correcting a narrow
+cross-camera tone-mapping failure slice. The source Samsung S24 tone-mapping
+baseline stays frozen; only zero-initialized iPhone camera and low-frequency TM
+residual adapters are trainable.
 
----
+Phase 1 is intentionally limited to highlight-safe global or face midtone
+underexposure. It does not address color, denoising, multi-frame fusion, RAW
+reconstruction, super-resolution, or unrestricted ISP fine-tuning.
 
-## 🆕 News
+This repository contains:
 
-- **Executable binaries are now available** for the interactive photo-editing tool.  
-  You can download pre-built standalone executables from [here](gui).
+- target-domain profiling and structured TM failure mining;
+- lowest-sufficient L1 controllable-TM and L2 reference-TM teachers;
+- seven-gate pseudo-GT certification and constrained TM-space projection;
+- scene-disjoint data compilation with source replay and target-good anchors;
+- bounded, zero-initialized target adapters and confidence fallback;
+- independent failure/good/source/OOD evaluation;
+- five deterministic CLIs and a synthetic end-to-end canary;
+- a Level 3 generative-teacher interface only (no model integration).
 
-## 📦 Latest Release
-**2025-12-30 — v0.1.5 (Beta)**  
-Added support for Apple Silicon (MPS).
+The lightweight `capture_pipeline` package is retained as the integration
+boundary to the frozen source model. This work builds on
+[`baolinv0/modular_neural_isp`](https://github.com/baolinv0/modular_neural_isp).
+Large source checkpoints, model weights, camera data, and demo media are not
+duplicated here.
 
-➡️ See full release history in [CHANGELOG.md](CHANGELOG.md)
+## Install
 
-  
----
-
-<p align="center">
-  <a href="https://www.youtube.com/watch?v=ByhQjQSjxVM" target="_blank">
-    <img src="https://img.youtube.com/vi/ByhQjQSjxVM/maxresdefault.jpg" width="100%" />
-  </a>
-  <br>
-  <sub>
-    🎬 <a href="https://www.youtube.com/watch?v=ByhQjQSjxVM" target="_blank">Click to watch the video</a>
-  </sub>
-</p>
-
-We present a **modular neural image signal processing** (ISP) framework that produces high-quality display-referred images while providing a high degree of modularity with explicit control over multiple intermediate stages of the rendering pipeline. Our ISP is fully differentiable and requires no manual tuning, and its modular structure not only improves rendering accuracy but also enhances scalability, debuggability, generalization to unseen cameras, and flexibility to support different user-preference picture styles within a lightweight and efficient design.
-
-On top of this modular neural ISP, we developed a user-interactive photo-editing tool that supports diverse editing operations, different picture styles, and enables unlimited post-editable re-rendering and re-styling. The tool accepts DNG raw images from any camera as well as sRGB images from third-party sources. Across multiple test sets, our method consistently delivers competitive qualitative and quantitative performance.
-
-🔗 **[Paper](https://arxiv.org/abs/2512.08564)**
-
----
-
-## 🛠️ Installation
-
-To run the standalone executable without a Python setup, see [`here`](gui).
-
-Otherwise, you can set up the environment using Conda or venv:
-
-### Option 1: Using Conda (recommended)
+Python 3.10+ is recommended.
 
 ```bash
-# Create and activate a new conda environment
-conda create -n modular_neural_isp_env python=3.9 -y
-conda activate modular_neural_isp_env
-
-# Install PyTorch (adjust CUDA version if needed)
-pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121
-
-# Install all other dependencies
-pip install -r requirements.txt
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements-cross-camera.txt
 ```
 
-### Option 2: Using venv
+## Run the synthetic canary
+
 ```bash
-# Create and activate a virtual environment
-python -m venv modular_neural_isp_env
-source modular_neural_isp_env/bin/activate        # macOS/Linux
-# On Windows:
-# .\modular_neural_isp_env\Scripts\activate
-
-# Install PyTorch (adjust CUDA version if needed)
-pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121
-
-# Install all other dependencies
-pip install -r requirements.txt
+python -m cross_camera_tm.synthetic_canary \
+  --seed 42 \
+  --output docs/synthetic_canary_report.json
 ```
 
-### 📸 ExifTool (Optional but Recommended)
+## Run tests
 
-ExifTool is used for robust raw/DNG metadata extraction and provides the best compatibility across cameras and file variants.  
-If available, it will be used automatically. If not, the code falls back to a Python metadata extractor.
-
-#### 1. Install ExifTool (Optional)
-
-**Linux (Ubuntu/Debian):**
 ```bash
-sudo apt install libimage-exiftool-perl
+python -m unittest discover -s tests -v
 ```
 
-**Arch Linux:**
-```bash
-sudo pacman -S perl-image-exiftool
-```
-
-**macOS (Homebrew):**
-```bash
-brew install exiftool
-```
-
-**Windows:**
-1. Download the Windows package from: https://exiftool.org  
-2. Extract the ZIP file.  
-3. Rename `exiftool(-k).exe` → `exiftool.exe`  
-4. Place it somewhere permanent, e.g. `C:\exiftool\exiftool.exe`.
-
-
-#### 2. Configure ExifTool Path (Optional)
-
-If ExifTool is not detected automatically, update `EXIFTOOL_PATH` in  [`utils/constants.py`](utils/constants.py):
-
-```python
-import platform
-
-if platform.system() == 'Windows':
-    EXIFTOOL_PATH = r'C:\exiftool\exiftool.exe'    # Update accordingly
-elif platform.system() == 'Darwin':  # macOS
-    EXIFTOOL_PATH = '/usr/local/bin/exiftool'   # Update accordingly
-else:  # Linux
-    EXIFTOOL_PATH = '/usr/bin/exiftool'   # Update accordingly
-```
-
----
-
-## ▶️ Get Started
-For console-based rendering of a DNG raw file taken by any camera (or any sRGB image produced by third-party software) refer to the [`main`](main) directory.  
-To launch the interactive photo-editing tool, see the [`gui`](gui) directory.
-
-> **Note:** Inference supports **CUDA, CPU, and Apple MPS**. On MPS, unsupported operators are automatically executed on CPU.
-
-
----
-
-## ⚙️ Training
-To retrain our framework, begin by training the denoiser network (see [`denoising`](denoising) for instructions). Then train the photofinishing module (refer to [`photofinishing`](photofinishing)). Finally, train the detail-enhancement network (see [`enhancement`](enhancement)).
-
-> **Note:** Training is currently supported on **CUDA and CPU only**. Training on Apple MPS is **not supported**.
-
----
-
-## 📊 Testing
-To test our method, check the testing example [`here`](main#-testing).  
-To benchmark other methods using the same evaluation metrics used in our [paper](https://arxiv.org/abs/2512.08564), see the [`evaluation`](evaluation) directory.
-
----
-
-## Cross-Camera TM Self-Evolution MVP
-
-The `cross_camera_tm` package adds an offline, no-paired-GT adaptation loop for diagnosing a narrow iPhone tone-mapping failure slice against a frozen Samsung S24 source model. Phase 1 only handles highlight-safe global/face midtone underexposure. It trains zero-initialized target camera and low-frequency TM residual adapters; the source baseline is frozen and low-confidence inputs fall back exactly to it.
-
-The implementation includes domain profiling, structured failure mining, lowest-sufficient L1/L2 teacher search, seven-gate pseudo-GT certification, constrained TM-space projection, scene-disjoint dataset compilation, adapter-only training, and four independent evaluation holdouts. L3 is an interface only.
-
-Run the five stages in order:
+## Production workflow
 
 ```bash
 python -m cross_camera_tm.cli.profile_domain \
@@ -172,20 +77,19 @@ python -m cross_camera_tm.cli.evaluate_adapter \
   --output runs/evaluation
 ```
 
-All CLIs support `--dry-run --seed 42`, emit `run_log.json`, and fail explicitly on missing data. The production templates intentionally contain checkpoint/factory placeholders: replace them and the source checkpoint SHA-256 before a real run. Synthetic fallback is disabled in production configs.
+All CLIs support `--dry-run --seed 42`, emit `run_log.json`, and fail explicitly
+when required files are missing. Production configs intentionally contain
+checkpoint and model-factory placeholders; replace them and provide the source
+checkpoint SHA-256 before a real run. Synthetic fallback is disabled in those
+configs.
 
-See [the design](docs/cross_camera_tm_design.md), [experiment protocol](docs/cross_camera_tm_experiment_protocol.md), and [synthetic canary evidence](docs/synthetic_canary_report.json).
+See the [design](docs/cross_camera_tm_design.md),
+[experiment protocol](docs/cross_camera_tm_experiment_protocol.md), and
+[synthetic canary report](docs/synthetic_canary_report.json).
 
-> Evidence boundary: the repository has synthetic software validation only. No real S24 checkpoint, iPhone linear-RGB corpus, real TMQA/VLM, or real cross-camera improvement has been verified.
+## Evidence boundary
 
-## 📄 Citation
-If you use this code in your research, please cite our paper:
-```
-@article{afifi2025modular,
-  title={Modular Neural Image Signal Processing},
-  author={Afifi, Mahmoud and Wang, Zhongling and Zhang, Ran and Brown, Michael S},
-  journal={arXiv preprint arXiv:2512.08564},
-  year={2025}
-}
-
-```
+The repository verifies software behavior with synthetic data only. It does not
+establish real S24-to-iPhone improvement. No real S24 checkpoint, iPhone linear
+RGB corpus, learned TMQA/VLM arbiter, human A/B study, or Level 3 teacher was
+available for this validation.
