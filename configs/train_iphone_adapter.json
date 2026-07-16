@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "mode": "production",
+  "train_manifest": "../runs/targets/train_manifest.jsonl",
+  "val_manifest": "../runs/targets/val_manifest.jsonl",
+  "allow_synthetic_fallback": false,
+  "source": {
+    "require_checkpoint": true,
+    "checkpoint": "../checkpoints/s24_source_tm.pt",
+    "checkpoint_sha256": "REPLACE_WITH_SHA256",
+    "factory": "capture_pipeline.factory:build_capture_pipeline"
+  },
+  "epochs": 5,
+  "batch_size": 4,
+  "learning_rate": 0.001,
+  "seed": 42,
+  "confidence_fallback_threshold": 0.5,
+  "loss_weights": {
+    "pixel": 1.0,
+    "preference": 0.25,
+    "source_replay": 1.0,
+    "target_good_anchor": 1.0,
+    "residual_magnitude": 0.02,
+    "spatial_smoothness": 0.02,
+    "highlight_protection": 0.2,
+    "chroma_consistency": 0.1
+  }
+}
+

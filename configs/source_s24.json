@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "mode": "production",
+  "camera_id": "samsung_s24",
+  "manifest": "../data/source_s24_linear_rgb.jsonl",
+  "histogram_bins": 64,
+  "input_stage": "linear_rgb_after_blc_wb_ccm",
+  "allow_synthetic_fallback": false
+}
+

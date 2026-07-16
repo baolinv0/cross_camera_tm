@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "mode": "production",
+  "failure_manifest": "../runs/failures/failure_cases.jsonl",
+  "allow_synthetic_fallback": false,
+  "lowest_sufficient_teacher": true,
+  "source": {
+    "require_checkpoint": true,
+    "checkpoint": "../checkpoints/s24_source_tm.pt",
+    "checkpoint_sha256": "REPLACE_WITH_SHA256",
+    "factory": "capture_pipeline.factory:build_capture_pipeline"
+  },
+  "level1": {
+    "factory": "REPLACE_WITH_PROJECT_CONTROLLABLE_TM_FACTORY",
+    "alphas": [-1.0, -0.5, 0.0, 0.25, 0.5, 0.75, 1.0]
+  },
+  "level2": {
+    "exposure_ev": [-1.0, 0.0, 1.0],
+    "parameter_bank": [
+      {"shadow_strength": 0.20, "highlight_rolloff": 0.70, "local_contrast": 0.00},
+      {"shadow_strength": 0.30, "highlight_rolloff": 0.75, "local_contrast": 0.10}
+    ]
+  },
+  "certification": {
+    "pixel_projection_error": 0.08,
+    "preference_projection_error": 0.18,
+    "max_clipping_increase": 0.01,
+    "min_issue_improvement": 0.03
+  },
+  "compiler_inputs": {
+    "target_failure_holdout": "../data/target_failure_holdout.jsonl",
+    "target_good": "../data/target_good_anchors.jsonl",
+    "source_replay": "../data/source_replay.jsonl",
+    "ood": "../data/target_ood.jsonl"
+  }
+}

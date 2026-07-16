@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "mode": "production",
+  "manifest": "../runs/baseline_inference/target_manifest.jsonl",
+  "domain_shift_report": "../runs/domain_profile/domain_shift_report.json",
+  "eligible_issues": ["global_underexposure", "face_underexposure"],
+  "require_highlight_safe": true,
+  "require_no_hard_defects": true,
+  "thresholds": {
+    "global_target": [0.28, 0.55],
+    "face_target": [0.30, 0.65],
+    "highlight_threshold": 0.985,
+    "clipping_limit": 0.02,
+    "shadow_limit": 0.15
+  }
+}
+

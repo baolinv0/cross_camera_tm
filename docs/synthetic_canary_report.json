@@ -1,0 +1,54 @@
+{
+  "certification": {
+    "accepted": true,
+    "confidence_weight": 0.97,
+    "projection_error": 0.006659123580902815,
+    "projection_route": "pixel",
+    "unsafe_candidate_rejected": true,
+    "unsafe_rejection_reasons": [
+      "new_large_area_clipping",
+      "tm_feasibility_gate"
+    ]
+  },
+  "evaluation": {
+    "active_source_drift": 0.006635656114667654,
+    "adapter_magnitude": 0.006379006430506706,
+    "clipping_ratio_after": 0.0,
+    "failure_severity_after": 0.4390504062175751,
+    "failure_severity_before": 0.4569350779056549,
+    "failure_severity_improvement": 0.017884671688079834,
+    "source_fallback_error": 0.0,
+    "ssim_preservation": 0.999126136302948,
+    "target_good_fallback_error": 0.0
+  },
+  "evidence_scope": "synthetic_software_canary_only",
+  "failure_mining": {
+    "hard_defects": [],
+    "highlight_safe": true,
+    "issue_type": "global_underexposure",
+    "severity": 0.3529502302408219
+  },
+  "gradients": {
+    "camera_adapter": true,
+    "source_baseline": false,
+    "tm_residual_adapter": true
+  },
+  "input": {
+    "source_p50": 0.4026086926460266,
+    "target_p50": 0.1811739206314087
+  },
+  "not_verified": [
+    "real S24 checkpoint",
+    "real iPhone linear RGB",
+    "real IQA/VLM",
+    "Level 3"
+  ],
+  "seed": 42,
+  "teacher": {
+    "level1_candidates_certified": 4,
+    "level2_calls": 0,
+    "selected_candidate": "synthetic-dark:global_underexposure:L1:a+0.50",
+    "selected_level": 1
+  },
+  "training_steps": 20
+}

@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "mode": "production",
+  "allow_synthetic_fallback": false,
+  "source": {
+    "require_checkpoint": true,
+    "checkpoint": "../checkpoints/s24_source_tm.pt",
+    "checkpoint_sha256": "REPLACE_WITH_SHA256",
+    "factory": "capture_pipeline.factory:build_capture_pipeline"
+  },
+  "manifests": {
+    "target_failure": "../runs/targets/target_failure_test.jsonl",
+    "target_good": "../runs/targets/target_good_test.jsonl",
+    "source_regression": "../runs/targets/source_regression_test.jsonl",
+    "target_ood": "../runs/targets/ood_test.jsonl"
+  },
+  "routing": {
+    "confidence_threshold": 0.5,
+    "active_counterfactual": true
+  },
+  "acceptance": {
+    "minimum_failure_severity_improvement": 0.03,
+    "maximum_good_case_drift": 0.01,
+    "maximum_source_drift": 0.005,
+    "maximum_hard_defect_rate_increase": 0.0,
+    "maximum_adapter_magnitude": 0.20
+  },
+  "independent_arbiter": {
+    "factory": null,
+    "status": "proxy_only_not_real_learned_iqa"
+  }
+}
+
