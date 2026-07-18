@@ -1,0 +1,20 @@
+{
+  "document_id": "AF3-WORKFLOW-STATE",
+  "document_version": "3.0.0",
+  "schema_version": 3,
+  "phase": "AWAITING_SPEC_PROPOSAL",
+  "spec_version": "UNINITIALIZED",
+  "proposal_id": "",
+  "base_commit_sha": "",
+  "spec_commit_sha": "",
+  "current_head_sha": "",
+  "task_branch": "",
+  "pr_number": null,
+  "builder_round": 0,
+  "critic_round": 0,
+  "technical_evaluator": "NOT_RUN",
+  "objective_evaluator": "NOT_RUN",
+  "evaluation_target_sha": "",
+  "evaluation_target_fingerprint_sha256": "",
+  "updated_at_utc": ""
+}

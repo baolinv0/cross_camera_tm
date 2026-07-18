@@ -1,0 +1,25 @@
+name: spec-integrity
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - shell: bash
+        run: |
+          baseline=$(python -c "import json;print(json.load(open('workflow/01_SPEC_BASELINE.json'))['status'])")
+          proposal=$(python -c "import json;print(json.load(open('workflow/draft/SPEC_PROPOSAL.json'))['status'])")
+          if [ "$baseline" = FROZEN ]; then
+            python scripts/validate_frozen_spec.py
+            python scripts/validate_source_manifest.py
+          elif [ "$proposal" = READY_FOR_APPROVAL ]; then
+            python scripts/validate_spec_proposal.py
+          else
+            echo 'Specification not initialized for a task.'
+          fi

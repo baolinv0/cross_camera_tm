@@ -1,0 +1,12 @@
+{
+  "document_id": "AF3-RISK-ACCEPTANCE",
+  "document_version": "3.0.0",
+  "schema_version": 3,
+  "policy": {
+    "P0": "Cannot be accepted.",
+    "P1": "Cannot be accepted.",
+    "P2": "Human may accept with bounded scope and rationale.",
+    "P3": "Advisory and recorded."
+  },
+  "accepted_findings": []
+}

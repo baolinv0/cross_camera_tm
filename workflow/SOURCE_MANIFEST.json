@@ -1,0 +1,13 @@
+{
+  "document_id": "AF3-SOURCE-MANIFEST",
+  "document_version": "3.0.0",
+  "schema_version": 3,
+  "repository": "UNINITIALIZED",
+  "base_commit_sha": "",
+  "spec_commit_sha": "",
+  "task_branch": "",
+  "current_head_sha": "",
+  "spec_version": "UNINITIALIZED",
+  "proposal_sha256": "",
+  "sources": []
+}

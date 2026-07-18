@@ -1,0 +1,16 @@
+name: project-verification
+on: {workflow_dispatch: {}}
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: python scripts/validate_preflight.py
+      - run: python scripts/run_required_verifications.py
+      - run: python scripts/validate_execution_records.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: verification-evidence, path: workflow/run/}

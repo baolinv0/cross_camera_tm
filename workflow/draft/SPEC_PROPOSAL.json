@@ -1,0 +1,67 @@
+{
+  "schema_version": 3,
+  "proposal_id": "SPEC-REPLACE-ME",
+  "spec_version": "1.0.0",
+  "status": "DRAFT",
+  "execution_profile": "CODEX_CLOUD",
+  "generated_from": "Work discussion or direct human requirements",
+  "goal": "Replace with the agreed goal.",
+  "core_decision_question": "Replace with the decisive completion question.",
+  "mandatory_requirements": [
+    {
+      "id": "R-001",
+      "text": "Replace with a mandatory externally observable behavior."
+    }
+  ],
+  "optional_requirements": [],
+  "non_goals": [],
+  "inputs": [],
+  "outputs": [],
+  "invariants": [],
+  "constraints": [],
+  "allowed_change_scope": [],
+  "forbidden_change_scope": [],
+  "deliverables": [],
+  "done_when": [],
+  "acceptance_rows": [
+    {
+      "requirement_id": "R-001",
+      "requirement_text": "Replace with a mandatory externally observable behavior.",
+      "priority": "MUST",
+      "verification_ids": [
+        "V-001"
+      ],
+      "pass_threshold": "Define an exact measurable threshold.",
+      "required_evidence": [
+        "implementation",
+        "test",
+        "execution log"
+      ],
+      "human_owner": "",
+      "notes": ""
+    }
+  ],
+  "verification_plan": {
+    "commands": [
+      {
+        "id": "V-001",
+        "required": true,
+        "category": "unit",
+        "command": "REPLACE_WITH_REAL_COMMAND",
+        "working_directory": ".",
+        "expected_exit_code": 0,
+        "timeout_seconds": 1800,
+        "required_evidence": [
+          "stdout/stderr",
+          "exit code",
+          "commit SHA"
+        ]
+      }
+    ],
+    "non_command_checks": []
+  },
+  "material_assumptions": [],
+  "unresolved_questions": [
+    "Resolve every material question before approval."
+  ]
+}

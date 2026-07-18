@@ -1,0 +1,18 @@
+{
+  "document_id": "AF3-SPEC-BASELINE",
+  "document_version": "3.0.0",
+  "schema_version": 3,
+  "spec_version": "UNINITIALIZED",
+  "status": "AWAITING_PROPOSAL",
+  "proposal_id": "",
+  "proposal_sha256": "",
+  "approved_by_type": "",
+  "approved_by": "",
+  "approved_at_utc": "",
+  "approval_statement": "",
+  "execution_profile": "CODEX_CLOUD",
+  "base_commit_sha": "",
+  "spec_commit_sha": "",
+  "task_branch": "",
+  "source_binding": {}
+}
